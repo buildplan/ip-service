@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 
 # === Stage 1: Install target-architecture dumb-init ===
-FROM dhi.io/node:26.15.1-alpine3.24-dev@sha256:99a868ce17953832efc8a26d4edb947ea1069d34f9cfeb5f4601cdf472b9bc5f AS dumb-init
+FROM dhi.io/node:26.15.1-alpine3.24-dev@sha256:cf65ef1d2722d211ae864d7f6fe0a65c831a84c5922ba5ece3b7d5d069378100 AS dumb-init
 RUN apk add --no-cache dumb-init
 
 # === Stage 2: Install dependencies and build assets natively on host arch ===
-FROM --platform=$BUILDPLATFORM dhi.io/node:26.15.1-alpine3.24-dev@sha256:99a868ce17953832efc8a26d4edb947ea1069d34f9cfeb5f4601cdf472b9bc5f AS builder
+FROM --platform=$BUILDPLATFORM dhi.io/node:26.15.1-alpine3.24-dev@sha256:cf65ef1d2722d211ae864d7f6fe0a65c831a84c5922ba5ece3b7d5d069378100 AS builder
 
 WORKDIR /usr/src/app
 
