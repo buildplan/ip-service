@@ -5,7 +5,7 @@ const express = require("express");
 const maxmind = require("maxmind");
 const axios = require("axios");
 const path = require("path");
-const rateLimit = require("express-rate-limit");
+const { rateLimit } = require("express-rate-limit");
 const cors = require("cors");
 const { LRUCache } = require("lru-cache");
 
@@ -96,7 +96,7 @@ async function getGeoJS(ip) {
 // RATE LIMITER
 const globalLimiter = rateLimit({
   windowMs: 5 * 60 * 1000, // 5 minutes
-  max: 100, // Limit each IP to 100 requests per 5 minutes
+  limit: 100, // Limit each IP to 100 requests per 5 minutes
   standardHeaders: true,
   legacyHeaders: false,
 
